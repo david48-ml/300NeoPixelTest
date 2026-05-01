@@ -1,11 +1,11 @@
-//2oo neopixel test with esp8266 //
+//300 neopixel test with Arduino Nano //
 //////////////////////
 #include <Adafruit_NeoPixel.h>
 #ifdef __AVR__
   #include <avr/power.h>
 #endif
 //----------------------------------------------
-#define PIN D6        // the output for leds stip
+#define PIN 6         // the output for leds stip
 //----------------------------------------------
 // Parameter 1 = number of pixels in strip
 // Parameter 2 = Arduino pin number (most are valid)
