@@ -45,10 +45,11 @@ void loop()
     else if (n==3) strip.setPixelColor(i,0, 0, 255);
     else if (n==4)  { x=0; rainbow(1);}
     else if (n==5)  { x=0; breathe(0, 100, 255);}
+    else if (n==6)  { sparkle(255, 255, 255);}
    }
    strip.show();
    delay(myDelay);
-   if (n>5) n=0;
+   if (n>6) n=0;
    else n++;
 } 
 void rainbow(uint8_t wait) 
@@ -91,6 +92,18 @@ void breathe(uint8_t r, uint8_t g, uint8_t b)
       delay(5);
     }
     x++;
+  }
+}
+void sparkle(uint8_t r, uint8_t g, uint8_t b)
+{
+  uint16_t p;
+  for (int t = 0; t < 100; t++) {
+    for (p = 0; p < strip.numPixels(); p++)
+      strip.setPixelColor(p, 0, 0, 0);
+    p = random(strip.numPixels());
+    strip.setPixelColor(p, r, g, b);
+    strip.show();
+    delay(30);
   }
 }
 // Input a value 0 to 255 to get a color value.
