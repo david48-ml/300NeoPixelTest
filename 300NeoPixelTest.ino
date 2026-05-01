@@ -44,10 +44,11 @@ void loop()
     else if (n==2) strip.setPixelColor(i,0, 255, 0);
     else if (n==3) strip.setPixelColor(i,0, 0, 255);
     else if (n==4)  { x=0; rainbow(1);}
+    else if (n==5)  { x=0; breathe(0, 100, 255);}
    }
    strip.show();
    delay(myDelay);
-   if (n>4) n=0;
+   if (n>5) n=0;
    else n++;
 } 
 void rainbow(uint8_t wait) 
@@ -70,6 +71,27 @@ void rainbow(uint8_t wait)
   Serial.println(x);
   Serial.println();
  }
+}
+void breathe(uint8_t r, uint8_t g, uint8_t b)
+{
+  uint16_t p;
+  int lvl;
+  while (x <= 2)
+  {
+    for (lvl = 0; lvl <= 255; lvl++) {
+      for (p = 0; p < strip.numPixels(); p++)
+        strip.setPixelColor(p, (r * lvl) >> 8, (g * lvl) >> 8, (b * lvl) >> 8);
+      strip.show();
+      delay(5);
+    }
+    for (lvl = 255; lvl >= 0; lvl--) {
+      for (p = 0; p < strip.numPixels(); p++)
+        strip.setPixelColor(p, (r * lvl) >> 8, (g * lvl) >> 8, (b * lvl) >> 8);
+      strip.show();
+      delay(5);
+    }
+    x++;
+  }
 }
 // Input a value 0 to 255 to get a color value.
 // The colours are a transition r - g - b - back to r.
