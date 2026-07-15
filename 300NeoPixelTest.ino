@@ -15,13 +15,13 @@
 //   NEO_GRB     Pixels are wired for GRB bitstream (most NeoPixel products)
 //   NEO_RGB     Pixels are wired for RGB bitstream (v1 FLORA pixels, not v2)
 //   NEO_RGBW    Pixels are wired for RGBW bitstream (NeoPixel RGBW products)
-Adafruit_NeoPixel strip = Adafruit_NeoPixel(25, PIN, NEO_GRB + NEO_KHZ800);
+Adafruit_NeoPixel strip = Adafruit_NeoPixel(10, PIN, NEO_GRB + NEO_KHZ800);
 
 // IMPORTANT: To reduce NeoPixel burnout risk, add 1000 uF capacitor across
 // pixel power leads, add 300 - 500 Ohm resistor on first pixel's data input
 // and minimize distance between Arduino and first pixel.  Avoid connecting
 // on a live circuit...if you must, connect GND first.
-unsigned myDelay = 5000;
+unsigned myDelay = 1500;
 unsigned LedBritnes = 250;
 int i = 0;
 int n = 0;
@@ -83,13 +83,13 @@ void breathe(uint8_t r, uint8_t g, uint8_t b)
       for (p = 0; p < strip.numPixels(); p++)
         strip.setPixelColor(p, (r * lvl) >> 8, (g * lvl) >> 8, (b * lvl) >> 8);
       strip.show();
-      delay(5);
+      delay(2);
     }
     for (lvl = 255; lvl >= 0; lvl--) {
       for (p = 0; p < strip.numPixels(); p++)
         strip.setPixelColor(p, (r * lvl) >> 8, (g * lvl) >> 8, (b * lvl) >> 8);
       strip.show();
-      delay(5);
+      delay(2);
     }
     x++;
   }
@@ -103,7 +103,7 @@ void sparkle(uint8_t r, uint8_t g, uint8_t b)
     p = random(strip.numPixels());
     strip.setPixelColor(p, r, g, b);
     strip.show();
-    delay(30);
+    delay(10);
   }
 }
 // Input a value 0 to 255 to get a color value.
